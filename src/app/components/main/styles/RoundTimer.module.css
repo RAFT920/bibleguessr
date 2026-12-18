@@ -1,0 +1,40 @@
+@keyframes timer-appear {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes timer-warning {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--timer-warning-color) / 0), 0 0 0 0 rgb(var(--timer-warning-color) / 0);
+  }
+
+  30% {
+    box-shadow: 0 0 0 3px rgb(var(--timer-warning-color) / 0.75), 0 0 16px 4px rgb(var(--timer-warning-color) / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .appear {
+    animation: timer-appear 180ms ease-out both;
+  }
+  .progress {
+    transition: stroke-dashoffset 200ms linear, opacity 120ms ease-out;
+  }
+
+  .warning::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    content: "";
+    animation: timer-warning 1s ease-out;
+  }
+}

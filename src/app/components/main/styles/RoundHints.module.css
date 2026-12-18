@@ -1,0 +1,6 @@
+.trigger:global(.ant-btn):global(.ant-btn-color-primary) {
+  --ant-btn-color-base: var(--color-brand);
+  --ant-btn-color-light: var(--accent-surface);
+  --ant-btn-color-light-hover: var(--accent-surface-hover);
+  --ant-btn-color-light-active: var(--accent-surface-active);
+}

@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant compact (@media (max-width: 320px));
+@custom-variant wide-screen (@media (width > 1440px));
+@custom-variant ultra-wide (@media (width > 2000px));
+
+@theme {
+  --color-page: #f6faf7;
+  --color-surface: #fff;
+  --color-ink: #153528;
+  --color-muted: #4d685b;
+  --color-brand: #216b48;
+  --color-on-brand: #fff;
+  --color-line: #d6e5db;
+  --font-display: Georgia, serif;
+  --radius-game-panel: 28px;
+  --font-weight-label: 650;
+  --font-weight-wordmark: 750;
+  --text-section-title: 19px;
+  --text-game-title: clamp(46px, 7vw, 90px);
+  --text-game-title--line-height: 0.98;
+  --text-game-title--letter-spacing: -0.06em;
+  --breakpoint-game-wide: 681px;
+  --breakpoint-header-wide: 851px;
+}
+
+:root {
+  color-scheme: light;
+  --hero-highlight: #c4e7ce;
+  --hero-start: #eef8ef;
+  --hero-end: #e5f2e9;
+  --accent-surface: #e7f4eb;
+  --accent-surface-hover: #d8ecdf;
+  --accent-surface-active: #c8decf;
+  --current-page-text: #20583d;
+  --disabled-action-surface: #deeee3;
+  --disabled-action-text: #315b45;
+  --timer-warning-color: 153 27 27;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #101a16;
+  --color-surface: #17251e;
+  --color-ink: #edf6f0;
+  --color-muted: #b6c9bd;
+  --color-brand: #84d8aa;
+  --color-on-brand: #132219;
+  --color-line: #3b5448;
+  --hero-highlight: #2a4c3b;
+  --hero-start: #1b3026;
+  --hero-end: #17271f;
+  --accent-surface: #223b2f;
+  --accent-surface-hover: #2b4839;
+  --accent-surface-active: #345447;
+  --current-page-text: var(--color-brand);
+  --disabled-action-surface: var(--accent-surface);
+  --disabled-action-text: var(--color-muted);
+  --timer-warning-color: 219 86 86;
+
+  --ant-color-bg-container: var(--color-surface);
+  --ant-color-text: var(--color-ink);
+  --ant-color-text-secondary: var(--color-muted);
+  --ant-select-selector-bg: var(--color-surface);
+}
+
+@utility site-container {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+
+  @media (width > 1440px) {
+    width: min(1280px, calc(100% - 64px));
+  }
+
+  @media (width > 2000px) {
+    width: min(1520px, calc(100% - 80px));
+  }
+
+  @media (max-width: 680px) {
+    width: calc(100% - 32px);
+  }
+
+  @media (max-width: 320px) {
+    width: calc(100% - 24px);
+  }
+}
